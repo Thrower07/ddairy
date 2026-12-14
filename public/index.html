@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>오늘의 기록 | 일기장</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="오늘의 기록 홈">
+        <span class="brand-mark">✳</span>
+        <span>오늘의 기록</span>
+      </a>
+      <span class="top-note">나만의 작은 기록 공간</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">MY PRIVATE JOURNAL</p>
+        <h1>하루를 기록하고,<br><em>나를 돌아보세요.</em></h1>
+        <p class="hero-copy">크고 작은 순간들을 차곡차곡 모아보세요.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">✎</div>
+    </section>
+
+    <section class="content-grid">
+      <section class="list-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR MEMORIES</p>
+            <h2>나의 일기</h2>
+          </div>
+          <span id="diary-count" class="count-pill">0개의 기록</span>
+        </div>
+        <div id="diary-list" class="diary-list" aria-live="polite">
+          <div class="empty-state">일기를 불러오는 중입니다...</div>
+        </div>
+      </section>
+
+      <aside class="editor-card">
+        <div class="editor-heading">
+          <p class="eyebrow">WRITE A MOMENT</p>
+          <h2 id="form-title">오늘의 일기</h2>
+          <p>오늘 어떤 일이 있었나요?</p>
+        </div>
+        <form id="diary-form">
+          <input type="hidden" id="diary-id">
+          <label for="diary-date">날짜</label>
+          <input id="diary-date" type="date" required>
+          <label for="diary-title">제목</label>
+          <input id="diary-title" type="text" maxlength="100" placeholder="오늘을 한 문장으로" required>
+          <label for="diary-content">내용</label>
+          <textarea id="diary-content" rows="8" maxlength="10000" placeholder="오늘의 생각과 감정을 자유롭게 적어보세요." required></textarea>
+          <div class="form-actions">
+            <button class="primary-button" type="submit" id="submit-button">일기 저장하기</button>
+            <button class="text-button hidden" type="button" id="cancel-button">수정 취소</button>
+          </div>
+        </form>
+        <p id="form-message" class="form-message" role="status"></p>
+      </aside>
+    </section>
+
+    <footer>매일의 기록이 모여 나만의 이야기가 됩니다.</footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
